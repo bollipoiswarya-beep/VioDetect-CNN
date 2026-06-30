@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark by default (AI surveillance dashboard) */
+    --background: 222 47% 11%; /* ~ #0f172a */
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Neon cyan accent (#22d3ee-ish) */
+    --primary: 189 94% 43%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 222 47% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 47% 16%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 222 47% 16%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 210 40% 98%;
+
+    --alert: 0 84% 60%;
+    --alert-foreground: 210 40% 98%;
+
+    --border: 217 32% 20%;
+    --input: 217 32% 20%;
+    --ring: 189 94% 43%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 230 80% 60%;
+
+    --hero-gradient: radial-gradient(1200px circle at 10% 10%, rgba(34, 211, 238, 0.18), transparent 55%),
+      radial-gradient(900px circle at 90% 20%, rgba(56, 189, 248, 0.16), transparent 55%),
+      radial-gradient(700px circle at 40% 95%, rgba(99, 102, 241, 0.12), transparent 55%),
+      linear-gradient(180deg, #0b1024 0%, #0f172a 55%, #0b1024 100%);
+    --card-shadow: 0 16px 50px -24px rgb(0 0 0 / 0.75);
+    --card-shadow-hover: 0 24px 70px -28px rgb(0 0 0 / 0.85);
+    --card-shadow-hover-success: 0 24px 70px -28px rgba(34, 197, 94, 0.25);
+    --card-shadow-hover-alert: 0 24px 70px -28px rgba(239, 68, 68, 0.25);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-shadow-hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .card-shadow-hover-success {
+    box-shadow: var(--card-shadow-hover-success);
+  }
+
+  .card-shadow-hover-alert {
+    box-shadow: var(--card-shadow-hover-alert);
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(189 94% 43%), hsl(197 92% 55%));
+  }
+
+  .glass {
+    @apply bg-card/40 backdrop-blur-xl border border-white/10;
+  }
+
+  .neon-ring {
+    box-shadow:
+      0 0 0 1px rgba(34, 211, 238, 0.25),
+      0 0 24px rgba(34, 211, 238, 0.14);
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(600px circle at 50% 10%, black 35%, transparent 70%);
+  }
+}
